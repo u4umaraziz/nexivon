@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexivon — Custom Software, AI Agents & IT Consultancy</title>
+<meta name="description" content="Nexivon delivers custom software development, intelligent AI agents, and strategic IT consultancy for fintech, healthcare, banking, and government clients worldwide." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(0,212,180,0.4);
+    --cyan: #00d4b4;
+    --cyan-dim: rgba(0,212,180,0.12);
+    --cyan-glow: rgba(0,212,180,0.25);
+    --white: #f0f0f5;
+    --muted: #8888a0;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 68px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 700; letter-spacing: -0.5px;
+    color: var(--white); text-decoration: none;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    color: var(--black); background: var(--cyan);
+    padding: 8px 20px; border-radius: 6px;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 6vw 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,180,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,180,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-orb {
+    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,180,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .hero-eyebrow {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cyan); background: var(--cyan-dim);
+    border: 0.5px solid rgba(0,212,180,0.3);
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cyan); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero h1 {
+    position: relative; z-index: 1;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 700; line-height: 1.08; letter-spacing: -2px;
+    color: var(--white); max-width: 900px; margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: normal; color: var(--cyan); }
+  .hero-sub {
+    position: relative; z-index: 1;
+    font-size: 18px; font-weight: 300;
+    color: var(--muted); max-width: 560px; line-height: 1.6; margin-bottom: 44px;
+  }
+  .hero-actions {
+    position: relative; z-index: 1;
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px;
+    background: var(--cyan); color: var(--black);
+    font-size: 15px; font-weight: 600;
+    border-radius: 8px; text-decoration: none; border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 32px;
+    background: transparent; color: var(--white);
+    font-size: 15px; font-weight: 500;
+    border-radius: 8px; text-decoration: none;
+    border: 0.5px solid rgba(255,255,255,0.18);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); background: var(--cyan-dim); }
+
+  .hero-stats {
+    position: relative; z-index: 1;
+    display: flex; gap: 48px; margin-top: 72px;
+    padding-top: 40px; border-top: 0.5px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 700; color: var(--white);
+  }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTION COMMON */
+  section { padding: 100px 6vw; }
+  .section-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700; letter-spacing: -1px; line-height: 1.1;
+    color: var(--white); margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--muted);
+    max-width: 540px; line-height: 1.65;
+  }
+  .section-header { margin-bottom: 60px; }
+
+  /* SERVICES */
+  #services { background: var(--surface); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px; background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--card); padding: 40px 36px;
+    transition: background 0.2s; position: relative;
+  }
+  .service-card:hover { background: #1a1a26; }
+  .service-card--wide { grid-column: 1 / -1; }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--cyan-dim); border: 0.5px solid rgba(0,212,180,0.25);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+  }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--cyan); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 600; letter-spacing: -0.3px;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 500; color: var(--cyan);
+    background: var(--cyan-dim); border: 0.5px solid rgba(0,212,180,0.2);
+    padding: 4px 10px; border-radius: 4px;
+  }
+
+  /* CLOUD */
+  #cloud { background: var(--black); }
+  .cloud-platforms {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .cloud-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 32px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cloud-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .cloud-badge {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--black); background: var(--cyan);
+    display: inline-block; padding: 4px 12px; border-radius: 4px; margin-bottom: 18px;
+  }
+  .cloud-card h4 {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 12px;
+  }
+  .cloud-card ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .cloud-card ul li {
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cloud-card ul li::before {
+    content: ''; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--cyan); flex-shrink: 0;
+  }
+
+  /* PROCESS */
+  #process { background: var(--surface); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0; position: relative;
+  }
+  .process-step {
+    padding: 36px 28px;
+    border: 0.5px solid var(--border);
+    border-right: none; border-bottom: none; position: relative;
+  }
+  .process-step:last-child { border-right: 0.5px solid var(--border); }
+  .process-step-num {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cyan); margin-bottom: 16px;
+  }
+  .process-step h4 {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 10px;
+  }
+  .process-step p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* INDUSTRIES */
+  #industries { background: var(--black); }
+  .industries-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;
+  }
+  .industry-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 28px 20px; text-align: center;
+    transition: border-color 0.2s, transform 0.2s; cursor: default;
+  }
+  .industry-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .industry-card svg { width: 28px; height: 28px; stroke: var(--cyan); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px; }
+  .industry-card span { display: block; font-size: 13px; font-weight: 500; color: var(--white); }
+
+  /* WHY */
+  #why { background: var(--surface); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    background: var(--border); border: 0.5px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .why-item {
+    background: var(--card); padding: 36px 32px; display: flex; gap: 18px;
+  }
+  .why-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan); flex-shrink: 0; margin-top: 7px;
+  }
+  .why-item h4 {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 6px;
+  }
+  .why-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(160deg, #0d1a17 0%, var(--black) 100%); border-top: 0.5px solid var(--border); }
+  .contact-inner {
+    max-width: 700px;
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 20px; padding: 60px 56px;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; margin-top: 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 6px; display: block; }
+  input, textarea, select {
+    width: 100%; padding: 12px 16px;
+    background: var(--surface); border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 8px; color: var(--white);
+    font-family: var(--font-body); font-size: 14px;
+    transition: border-color 0.2s; outline: none; -webkit-appearance: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--surface); }
+  .form-submit {
+    align-self: flex-start; padding: 14px 36px;
+    background: var(--cyan); color: var(--black);
+    font-size: 15px; font-weight: 600;
+    border: none; border-radius: 8px; cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .contact-info {
+    display: flex; gap: 32px; margin-top: 36px;
+    padding-top: 32px; border-top: 0.5px solid var(--border); flex-wrap: wrap;
+  }
+  .contact-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .contact-item a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .contact-item a:hover { color: var(--cyan); }
+  .contact-item svg { width: 16px; height: 16px; stroke: var(--cyan); fill: none; stroke-width: 2; }
+  #form-msg { font-size: 13px; color: var(--cyan); display: none; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 0.5px solid var(--border);
+    padding: 48px 6vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: var(--font-display); font-size: 18px; font-weight: 700;
+    color: var(--white); text-decoration: none;
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* SCROLL FADE */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .contact-inner { padding: 36px 24px; }
+    nav { padding: 0 5vw; }
+    section { padding: 72px 5vw; }
+    .process-step:last-child { border-right: none; border-bottom: 0.5px solid var(--border); }
+    footer { flex-direction: column; align-items: flex-start; }
+    .hero h1 { letter-spacing: -1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nex<span>iv</span>on</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#cloud">Cloud</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#why">Why Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="hero-eyebrow">Global IT Consultancy</div>
+  <h1>We Build Software<br/>That <em>Thinks</em> With You</h1>
+  <p class="hero-sub">
+    Custom software, intelligent AI agents, and strategic IT consultancy — engineered for fintech, banking, healthcare, and government clients worldwide.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">
+      Start a Project
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <a href="#services" class="btn-secondary">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num"><span>∞</span></div>
+      <div class="stat-label">Ideas Turned<br/>Into Reality</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Industry<br/>Verticals</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Cloud<br/>Platforms</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>★</span></div>
+      <div class="stat-label">Deep Domain<br/>Expertise</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header fade-in">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Our Core Services</h2>
+    <p class="section-sub">From idea to production — we handle the full stack, the full lifecycle, and the full complexity.</p>
+  </div>
+  <div class="services-grid fade-in">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h3>Custom Software Development</h3>
+      <p>Bespoke backend systems, microservices, and enterprise integrations engineered for scale, reliability, and long-term maintainability in complex regulated environments.</p>
+      <div class="service-tags">
+        <span class="tag">Java / Spring Boot</span>
+        <span class="tag">Microservices</span>
+        <span class="tag">REST & gRPC APIs</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Oracle Cloud</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+      </div>
+      <h3>AI Agents & Automation</h3>
+      <p>Intelligent agents that automate workflows, augment decision-making, and integrate seamlessly with your existing systems — from document processing to real-time operational intelligence.</p>
+      <div class="service-tags">
+        <span class="tag">LLM Integration</span>
+        <span class="tag">RAG Pipelines</span>
+        <span class="tag">Process Automation</span>
+        <span class="tag">Claude / GPT-4</span>
+        <span class="tag">Agentic Systems</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <h3>IT Consultancy</h3>
+      <p>Strategic technology advisory for organisations navigating digital transformation — from architecture reviews and vendor selection to cloud migration and compliance readiness.</p>
+      <div class="service-tags">
+        <span class="tag">Architecture Review</span>
+        <span class="tag">Cloud Strategy</span>
+        <span class="tag">Fintech Integration</span>
+        <span class="tag">API Design</span>
+        <span class="tag">Technical Due Diligence</span>
+      </div>
+    </div>
+
+    <div class="service-card service-card--wide">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      </div>
+      <h3>Cloud Infrastructure & DevOps</h3>
+      <p>Multi-cloud architecture, Kubernetes orchestration, and infrastructure-as-code delivery across AWS, Azure, and Oracle Cloud. We design, migrate, and operate production-grade cloud environments built for scale, cost efficiency, and regulatory compliance.</p>
+      <div class="service-tags">
+        <span class="tag">AWS</span>
+        <span class="tag">Microsoft Azure</span>
+        <span class="tag">Oracle Cloud (OCI)</span>
+        <span class="tag">Kubernetes / OKE / EKS / AKS</span>
+        <span class="tag">Terraform / Helm</span>
+        <span class="tag">CI/CD Pipelines</span>
+        <span class="tag">Traefik / Ingress</span>
+        <span class="tag">Infrastructure as Code</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOUD -->
+<section id="cloud" style="background: var(--black);">
+  <div class="section-header fade-in">
+    <span class="section-label">Cloud & Infrastructure</span>
+    <h2 class="section-title">Multi-Cloud,<br/>Zero Compromise</h2>
+    <p class="section-sub">Deep infrastructure expertise across the three major hyperscalers and Kubernetes — deployed, secured, and optimised in demanding production environments.</p>
+  </div>
+  <div class="cloud-platforms fade-in">
+
+    <div class="cloud-card">
+      <div class="cloud-badge">AWS</div>
+      <h4>Amazon Web Services</h4>
+      <ul>
+        <li>EC2, ECS & EKS orchestration</li>
+        <li>RDS, Aurora & DynamoDB</li>
+        <li>Lambda & serverless architectures</li>
+        <li>IAM, VPC & security hardening</li>
+        <li>CloudFormation / CDK IaC</li>
+      </ul>
+    </div>
+
+    <div class="cloud-card">
+      <div class="cloud-badge">Azure</div>
+      <h4>Microsoft Azure</h4>
+      <ul>
+        <li>AKS managed Kubernetes</li>
+        <li>Azure DevOps & Pipelines</li>
+        <li>Azure SQL & Cosmos DB</li>
+        <li>Entra ID & RBAC management</li>
+        <li>Azure API Management</li>
+      </ul>
+    </div>
+
+    <div class="cloud-card">
+      <div class="cloud-badge">OCI</div>
+      <h4>Oracle Cloud Infrastructure</h4>
+      <ul>
+        <li>OKE — Oracle Kubernetes Engine</li>
+        <li>Autonomous Database & Exadata</li>
+        <li>Oracle BaaS platform integrations</li>
+        <li>Helm chart deployment & management</li>
+        <li>Traefik IngressRouteTCP & networking</li>
+      </ul>
+    </div>
+
+    <div class="cloud-card">
+      <div class="cloud-badge">K8s</div>
+      <h4>Kubernetes</h4>
+      <ul>
+        <li>Cluster design & hardening</li>
+        <li>Helm chart authoring & upgrades</li>
+        <li>Ingress, service mesh & networking</li>
+        <li>Distributed caching with Redis</li>
+        <li>Leader election & HA patterns</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="background: var(--surface);">
+  <div class="section-header fade-in">
+    <span class="section-label">How We Work</span>
+    <h2 class="section-title">Precision from<br/>Day One</h2>
+    <p class="section-sub">A rigorous, transparent process that eliminates surprises and delivers what we promised.</p>
+  </div>
+  <div class="process-steps fade-in">
+    <div class="process-step">
+      <div class="process-step-num">STEP 01</div>
+      <h4>Discovery</h4>
+      <p>We map your business goals, technical landscape, and constraints before writing a single line of code.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">STEP 02</div>
+      <h4>Architecture</h4>
+      <p>We design the solution blueprint — scalable, secure, and aligned with your team's long-term ownership.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">STEP 03</div>
+      <h4>Build</h4>
+      <p>Iterative delivery in short cycles with visible progress, code reviews, and continuous integration.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">STEP 04</div>
+      <h4>Deploy & Support</h4>
+      <p>Production deployment, knowledge transfer, and ongoing partnership so your team is never stranded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries" style="background: var(--black);">
+  <div class="section-header fade-in">
+    <span class="section-label">Sectors</span>
+    <h2 class="section-title">Built for Regulated Industries</h2>
+    <p class="section-sub">Our work lives where the stakes are highest — where software failures have real-world consequences and compliance is non-negotiable.</p>
+  </div>
+  <div class="industries-grid fade-in">
+    <div class="industry-card">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      <span>Banking & BaaS</span>
+    </div>
+    <div class="industry-card">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span>Fintech</span>
+    </div>
+    <div class="industry-card">
+      <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Healthcare</span>
+    </div>
+    <div class="industry-card">
+      <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      <span>Government</span>
+    </div>
+    <div class="industry-card">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>E-Commerce</span>
+    </div>
+    <div class="industry-card">
+      <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      <span>Enterprise SaaS</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VELARIS -->
+<section id="why" style="background: var(--surface);">
+  <div class="section-header fade-in">
+    <span class="section-label">Why Nexivon</span>
+    <h2 class="section-title">The Difference Is<br/>in the Detail</h2>
+    <p class="section-sub">Not just a vendor. A technical partner who understands what's actually hard.</p>
+  </div>
+  <div class="why-grid fade-in">
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Deep Domain Expertise</h4>
+        <p>Our team has hands-on experience inside banks, BaaS platforms, and regulated tech environments — not just adjacent to them.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>AI-Native Thinking</h4>
+        <p>We don't bolt AI on at the end. We design systems with intelligent automation as a first-class concern from the architecture stage.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Global, Remote-First</h4>
+        <p>A distributed team delivering world-class work across time zones — with async-first communication and zero compromise on quality.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Honest Pricing, No Surprises</h4>
+        <p>Transparent fixed-scope contracts and time-and-materials engagements. You always know what you're paying for and why.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Production-Grade Standards</h4>
+        <p>Security, observability, CI/CD, and documentation are built in — not requested separately. Your team inherits software they can actually run.</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <div class="why-dot"></div>
+      <div>
+        <h4>Long-Term Partnership</h4>
+        <p>We optimise for your success post-delivery, not just the invoice milestone. Retainer, advisory, and embedded models available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner fade-in">
+    <span class="section-label">Get in Touch</span>
+    <h2 class="section-title">Let's Build<br/>Something Serious</h2>
+    <p class="section-sub">Tell us what you're working on. We'll respond within one business day.</p>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your name" required />
+        </div>
+        <div>
+          <label for="email">Work Email</label>
+          <input type="email" id="email" placeholder="you@company.com" required />
+        </div>
+      </div>
+      <div>
+        <label for="service">Service Interest</label>
+        <select id="service">
+          <option value="">Select a service...</option>
+          <option>Custom Software Development</option>
+          <option>AI Agents & Automation</option>
+          <option>IT Consultancy</option>
+          <option>Cloud Infrastructure & DevOps</option>
+          <option>Multiple / Not Sure</option>
+        </select>
+      </div>
+      <div>
+        <label for="message">Project Brief</label>
+        <textarea id="message" placeholder="Briefly describe what you're building, the problem you're solving, and your timeline..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Enquiry →</button>
+      <p id="form-msg">✓ Message received! We'll be in touch shortly.</p>
+    </form>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:hello@velaris.io">hello@velaris.io</a>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Remote-first · Global</span>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Responds within 24h</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Nex<span>iv</span>on</a>
+  <ul class="footer-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#cloud">Cloud</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Nexivon. All rights reserved.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 20 ? '0 1px 0 rgba(255,255,255,0.04)' : 'none';
+  });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-msg').style.display = 'block';
+    e.target.querySelector('button[type=submit]').disabled = true;
+    e.target.querySelector('button[type=submit]').textContent = 'Sent ✓';
+  }
+</script>
+</body>
+</html>
