@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js" async></script>
-
-
+<script src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js" async></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Nexivon — Custom Software, AI Agents & IT Consultancy</title>
@@ -740,7 +738,7 @@
 ></openai-chatkit>
 
 <script>
-  const DOMAIN_KEY = 'domain_pk_xxx'; // Replace with your actual domain key
+  const DOMAIN_KEY = 'domain_pk_6a2d98f1fb1c819686b8eb02c290d89c03ebe5cdea962d38'; // Replace with your actual domain key
   const API_URL = 'https://openai.secondbrainos.com/chatkit';
 
   const customFetch = (url, options = {}) => {
@@ -759,7 +757,7 @@
       kit.setOptions({
         api: {
           url: API_URL,
-          domainKey: domain_pk_6a2d98f1fb1c819686b8eb02c290d89c03ebe5cdea962d38,
+          domainKey: DOMAIN_KEY,
           fetch: customFetch,
         },
         theme: {
